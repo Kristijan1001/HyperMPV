@@ -2,6 +2,19 @@
   <img src="assets/hypermpv-banner.png" alt="HyperMPV" width="100%">
 </p>
 
+<p align="center">
+  <a href="https://github.com/Kristijan1001/HyperMPV/releases/latest"><img src="https://img.shields.io/github/v/release/Kristijan1001/HyperMPV?label=HyperMPV&style=for-the-badge&color=d946ef" alt="HyperMPV download"></a>
+  <a href="https://github.com/Kristijan1001/Upscale-Bridge/releases/latest"><img src="https://img.shields.io/github/v/release/Kristijan1001/Upscale-Bridge?label=Upscale%20Bridge%20PC&style=for-the-badge&color=38bdf8" alt="Upscale Bridge PC download"></a>
+  <a href="https://github.com/Kristijan1001/Upscale-Bridge/releases/latest"><img src="https://img.shields.io/badge/Android%20app-APK-9af4dc?style=for-the-badge&labelColor=0c1728" alt="Upscale Bridge Android app"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Kristijan1001/HyperMPV"><b>HyperMPV</b></a> — the player &nbsp;·&nbsp;
+  <a href="https://github.com/Kristijan1001/Upscale-Bridge"><b>Upscale Bridge</b></a> — streams HyperMPV's upscaling to your tablet &nbsp;·&nbsp;
+  <a href="https://github.com/Kristijan1001/Upscale-Bridge/releases/latest"><b>Android app</b></a>
+</p>
+
+
 <a href="https://buymeacoffee.com/kristijan1001" target="_blank"> <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" width="160" alt="Buy Me a Coffee"> </a>
 
 # HyperMPV
@@ -926,5 +939,15 @@ Two things worth changing on day one: `H_Max` in the `.vpy` files to your monito
 If something breaks, the right-click menu and `input_uosc.conf` are where everything is defined — it's all readable plain text.
 
 ---
+
+## More from me
+
+| | |
+|---|---|
+| 🎬 [**HyperMPV**](https://github.com/Kristijan1001/HyperMPV) | mpv, supercharged — AI upscaling, RIFE/LSFG frame generation, debrid streaming, live chat |
+| 📱 [**Upscale Bridge**](https://github.com/Kristijan1001/Upscale-Bridge) | Your PC renders it, your Android tablet plays it — with Continue on tablet from HyperMPV |
+| 🖼️ [**Shoko Cover AI Enhancer**](https://github.com/Kristijan1001/Shoko-Cover-AI-Enhancer) | 4× Real-ESRGAN upscaling of anime covers in Shoko Server |
+| 🌌 [**Jellyfin Nebula Theme**](https://github.com/Kristijan1001/Jellyfin-Nebula-Theme) | Animated purple theme for Jellyfin |
+| 📼 [**Jellyfin VK Videos**](https://github.com/Kristijan1001/Jellyfin-VK-Videos) | Browse and stream VK video playlists in Jellyfin |
 
 <p align="center"><sub>Also by me: <a href="https://github.com/Kristijan1001/Upscale-Bridge"><b>Upscale Bridge</b></a> — your PC renders it, your tablet plays it.</sub></p>
