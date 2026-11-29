@@ -1,6 +1,10 @@
+<p align="center">
+  <img src="assets/hypermpv-banner.png" alt="HyperMPV" width="100%">
+</p>
+
 <a href="https://buymeacoffee.com/kristijan1001" target="_blank"> <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" width="160" alt="Buy Me a Coffee"> </a>
 
-# MPVonCrack
+# HyperMPV
 
 **An mpv build that upscales with neural nets, interpolates to 120fps, streams torrents through Real-Debrid without downloading them, and renders live Twitch/Kick chat with real emotes inside the video window.**
 
@@ -14,6 +18,21 @@ Double-click a `.torrent` file → it plays. Paste a magnet → it plays. Open a
 
 Built on [hooke007's mpv_PlayKit / MPV_lazy](https://github.com/hooke007/MPV_lazy) with a pile of custom Lua on top.
 
+> 📱 **Watch it on your tablet too.** [**Upscale Bridge**](https://github.com/Kristijan1001/Upscale-Bridge) is the companion app: HyperMPV's upscaling and frame generation run on your PC and stream to your Android tablet. **Continue on tablet** picks up whatever HyperMPV is playing — local files, Jellyfin, TorBox / Real-Debrid streams and the whole playlist — and hands it back when you're done.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="assets/screenshots/hypermpv-player.png" alt="Player with the uosc controls"></td>
+    <td><img src="assets/screenshots/hypermpv-menu.png" alt="Right-click menu"></td>
+  </tr>
+  <tr>
+    <td><img src="assets/screenshots/hypermpv-upscalers.png" alt="Super Resolution presets"></td>
+    <td><img src="assets/screenshots/hypermpv-interpolation.png" alt="RIFE and LSFG frame generation"></td>
+  </tr>
+</table>
+
 ---
 
 ## ⬇️ Download
@@ -22,19 +41,19 @@ The **entire player** lives here — `mpv.exe`, `yt-dlp.exe`, a bundled Python, 
 
 Two ways to get it:
 
-### 🟢 [Download the full build →](https://github.com/Kristijan1001/MPVonCrack/releases/latest)
+### 🟢 [Download the full build →](https://github.com/Kristijan1001/HyperMPV/releases/latest)
 
-Everything, including the NVIDIA CUDA runtime. Grab **all three `MPVonCrack-FULL` parts into one folder**, right-click the `.001`, extract, run `mpv.exe`. AI upscaling works immediately, nothing else to set up.
+Everything, including the NVIDIA CUDA runtime. Grab **all three `HyperMPV-FULL` parts into one folder**, right-click the `.001`, extract, run `mpv.exe`. AI upscaling works immediately, nothing else to set up.
 
 *(It's in parts because GitHub caps one file at 2 GB — 7-Zip rejoins them on its own. Windows 11 opens `.7z` natively; otherwise get [7-Zip](https://www.7-zip.org/).)*
 
 ### ⚪ Or clone the repo *(~1.2 GB)*
 
 ```bash
-git clone https://github.com/Kristijan1001/MPVonCrack.git
+git clone https://github.com/Kristijan1001/HyperMPV.git
 ```
 
-Same player, minus the CUDA runtime. Everything works except neural upscaling and RIFE — for those, add the `MPVonCrack-vsmlrt-cuda` parts from [Releases](https://github.com/Kristijan1001/MPVonCrack/releases/latest) as described in [Setup](#setup).
+Same player, minus the CUDA runtime. Everything works except neural upscaling and RIFE — for those, add the `HyperMPV-vsmlrt-cuda` parts from [Releases](https://github.com/Kristijan1001/HyperMPV/releases/latest) as described in [Setup](#setup).
 
 ---
 
@@ -53,6 +72,7 @@ Same player, minus the CUDA runtime. Everything works except neural upscaling an
 - [NVIDIA RTX VSR & True HDR](#nvidia-rtx-vsr--true-hdr)
 - [VR / 360° video](#vr--360-video)
 - [Picture-in-Picture / phone mode](#picture-in-picture--phone-mode)
+- [Continue on your tablet — Upscale Bridge](#continue-on-your-tablet--upscale-bridge)
 - [Full hotkey reference](#full-hotkey-reference)
 - [File map](#file-map)
 - [Troubleshooting](#troubleshooting)
@@ -72,6 +92,7 @@ Same player, minus the CUDA runtime. Everything works except neural upscaling an
 | ⏱️ | Kick live streams show a seek bar of what's *actually* buffered, not a fake 4-hour one | `scripts/Custom_Kick_Live_Timeline.lua` |
 | 🔍 | Real-time neural upscaling — Real-ESRGAN, AnimeJaNai, Real-CUGAN, ArtCNN | `vs/Upscale/` |
 | 🎞️ | Real-time frame interpolation — RIFE 4.6 / 4.25 / 4.26, 2× and 3× | `vs/FrameInterpolation/` |
+| 🌀 | **LSFG frame generation** (Lossless Scaling) x2 / x3 / x4, inside mpv's renderer — bring your own copy of Lossless Scaling | `scripts/Custom_LSFG_3_1.lua`, `vs/FrameInterpolation/LSFG/` |
 | ✨ | 30+ GLSL shaders — Anime4K, FSRCNNX, NNEDI3, AMD FSR, adaptive sharpening | `shaders/` |
 | 🖥️ | NVIDIA RTX Video Super Resolution + RTX True HDR (SDR→HDR) | `input_uosc.conf`, `Custom_NVIDIA_RTX_HDR.lua` |
 | 🧹 | Denoise, deinterlace, grain removal, anti-aliasing presets | `vs/Cleaning/` |
@@ -80,6 +101,7 @@ Same player, minus the CUDA runtime. Everything works except neural upscaling an
 | 📱 | Picture-in-Picture / vertical phone mode with edge snapping | `scripts/Custom_Phone_PiP_Mode.lua` |
 | 🖱️ | Scroll-wheel playlist navigation that skips folder headers and saves resume points | `scripts/Custom_Torrent_Unified_Navigation.lua` |
 | 🎛️ | uosc UI + right-click mega-menu with every preset one click away | `scripts/uosc/`, `input_uosc.conf` |
+| 📱 | **Continue on tablet** with [Upscale Bridge](https://github.com/Kristijan1001/Upscale-Bridge) — your PC renders, your Android tablet plays | `scripts/Custom_Upscale_Bridge_Handoff.lua` |
 
 ---
 
@@ -93,6 +115,7 @@ Same player, minus the CUDA runtime. Everything works except neural upscaling an
 | **AI upscaling + RIFE** | **NVIDIA only**, RTX 20-series or newer. The `.vpy` presets use TensorRT. |
 | **VRAM** | 6 GB minimum for 1080p→4K ESRGAN, 8 GB+ comfortable |
 | **RTX VSR / True HDR** | RTX 20-series+, enabled in the NVIDIA Control Panel |
+| **LSFG frame generation** | Your own [Lossless Scaling](https://store.steampowered.com/app/993090/Lossless_Scaling/) (Steam). Its shaders are read from your installed `Lossless.dll`; nothing from it is included |
 | **Torrent streaming** | A paid **Real-Debrid** *or* **TorBox** account + API token. Free tiers can't stream. |
 
 **On AMD or Intel?** Everything works except the `vs/` AI presets. Use the GLSL shaders instead — Anime4K AIO (`Ctrl+0`) is genuinely excellent and costs a fraction of the performance.
@@ -111,7 +134,7 @@ That's it. Playback, GLSL shaders, live chat, PiP and VR all work immediately.
 
 Only needed if you cloned the repo instead of taking the full build, and only if you want the neural upscaling or RIFE interpolation.
 
-1. Download **`MPVonCrack-vsmlrt-cuda.7z.001`** and **`.002`** from [Releases](https://github.com/Kristijan1001/MPVonCrack/releases/latest) into the same folder.
+1. Download **`HyperMPV-vsmlrt-cuda.7z.001`** and **`.002`** from [Releases](https://github.com/Kristijan1001/HyperMPV/releases/latest) into the same folder.
 2. Right-click the `.001` and extract.
 3. Move the `vsmlrt-cuda` folder into `vs-plugins/`, so you have `vs-plugins/vsmlrt-cuda/nvinfer_10.dll`.
 4. Restart mpv and press `F1` on a video.
@@ -539,6 +562,19 @@ RIFE turns 24fps into 48/60/72fps by **generating** intermediate frames from opt
 
 > `mpv.conf` sets `video-sync = display-resample` with `interpolation = yes`, and the `[vsync_auto]` profile in `profiles.conf` automatically turns mpv's own interpolation off above 32fps or at non-1× speed — so mpv and RIFE don't fight each other. Leave that alone.
 
+### LSFG frame generation — `vs/FrameInterpolation/LSFG/`
+
+The **Frame Interpolation** menu also offers LSFG — the frame generation from [Lossless Scaling](https://store.steampowered.com/app/993090/Lossless_Scaling/). It runs inside mpv's GPU renderer, after any upscaler or shader, so it's far cheaper than RIFE and goes up to 4×.
+
+| Menu entry | What you get |
+|---|---|
+| `LSFG x2 / x3 / x4 smooth` | The lowest rate of at least N× the video FPS that divides your refresh rate evenly — even frame pacing |
+| `LSFG x2 / x3 / x4 video FPS` | Exactly N× the video FPS (uneven pacing unless your refresh rate is a multiple) |
+| `LSFG every refresh (max)` | One generated image per display refresh |
+| `LSFG Status` | A small overlay with the measured input and output rates |
+
+**You need your own Lossless Scaling.** HyperMPV doesn't include anything from it: the host reads the shaders from `C:\Program Files (x86)\Steam\steamapps\common\Lossless Scaling\Lossless.dll`. Set `JUB_LSFG_DLL` if yours lives elsewhere. The `LSFG_3_1_x*.vpy` presets are the VapourSynth fallback for builds without the renderer integration.
+
 ### Cleaning presets — `vs/Cleaning/`
 
 | Preset | Key | What it does |
@@ -637,6 +673,18 @@ blend-subtitles      = no
 
 ---
 
+## Continue on your tablet — Upscale Bridge
+
+[**Upscale Bridge**](https://github.com/Kristijan1001/Upscale-Bridge) streams HyperMPV's processing to an Android tablet: the PC upscales, generates frames and encodes with NVENC; the tablet just plays. `Custom_Upscale_Bridge_Handoff.lua` lets it see what HyperMPV is playing, so the tablet app shows a **Continue on tablet** button:
+
+- it continues the current file or stream (local, Jellyfin, TorBox / Real-Debrid) at the same position, with the whole playlist;
+- HyperMPV pauses while you watch on the tablet;
+- when you close the tablet player, HyperMPV switches to the episode you ended on and seeks to that time.
+
+The script only writes this player's process id and IPC pipe name to `%TEMP%` — paths and stream URLs (which can contain API keys) are read over the pipe in memory and never written to disk.
+
+---
+
 ## Full hotkey reference
 
 Everything below is also in the **right-click menu**, organised into submenus. If you remember one thing, remember right-click.
@@ -729,7 +777,7 @@ Everything below is also in the **right-click menu**, organised into submenus. I
 ## File map
 
 ```
-MPVonCrack/
+HyperMPV/
 ├── mpv.exe                        The player
 ├── yt-dlp.exe                     Stream extractor
 ├── python.exe  Lib/               Bundled Python + Pillow + numpy + websocket-client
@@ -805,7 +853,7 @@ These fire on their own, no key needed:
 ## Troubleshooting
 
 **AI upscaling does nothing / errors out**
-First check you actually have the CUDA runtime: there should be a `vs-plugins/vsmlrt-cuda/` folder containing `nvinfer_10.dll`. If it's missing you took the repo download — grab the `vsmlrt-cuda` parts from [Releases](https://github.com/Kristijan1001/MPVonCrack/releases/latest) and drop that folder into `vs-plugins/`. See [Setup](#setup).
+First check you actually have the CUDA runtime: there should be a `vs-plugins/vsmlrt-cuda/` folder containing `nvinfer_10.dll`. If it's missing you took the repo download — grab the `vsmlrt-cuda` parts from [Releases](https://github.com/Kristijan1001/HyperMPV/releases/latest) and drop that folder into `vs-plugins/`. See [Setup](#setup).
 
 If it *is* there: are you on an NVIDIA RTX card? And are you out of VRAM — lower `H_Pre`, or set `St_Eng = True` and cap `Ws_Size`.
 
@@ -859,6 +907,7 @@ Nearly all the groundwork here is other people's, and it's very good work:
 - **[the-database — AnimeJaNai](https://github.com/the-database/mpv-upscale-2x_animejanai)** — the anime upscaling models
 - **[xinntao — Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)**, **[bilibili — Real-CUGAN](https://github.com/bilibili/ailab)**, **[Artoriuz — ArtCNN](https://github.com/Artoriuz/ArtCNN)** — models
 - **[hzwer — RIFE](https://github.com/hzwer/Practical-RIFE)** — frame interpolation
+- **[Lossless Scaling](https://store.steampowered.com/app/993090/Lossless_Scaling/)** (LSFG shaders, from your own copy), **[56TR — lsfg-vk-windows](https://github.com/56TR/lsfg-vk-windows)** and **[lsfg-vk](https://github.com/PancakeTAS/lsfg-vk)** — LSFG frame generation
 - **[VapourSynth](https://www.vapoursynth.com/)** and **[mpv](https://mpv.io/)** themselves
 - **7TV / BetterTTV / FrankerFaceZ** — emote APIs
 
@@ -875,3 +924,7 @@ This is a **personal setup** that grew organically. Some of it is opinionated, s
 Two things worth changing on day one: `H_Max` in the `.vpy` files to your monitor height, and `H_Pre` to whatever your GPU can survive.
 
 If something breaks, the right-click menu and `input_uosc.conf` are where everything is defined — it's all readable plain text.
+
+---
+
+<p align="center"><sub>Also by me: <a href="https://github.com/Kristijan1001/Upscale-Bridge"><b>Upscale Bridge</b></a> — your PC renders it, your tablet plays it.</sub></p>

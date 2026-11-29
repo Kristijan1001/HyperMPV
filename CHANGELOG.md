@@ -3,17 +3,38 @@
 Notable changes to the config and the custom scripts. Anything older than the
 first entry here is in the commit log.
 
+## 2026-11-29 â€” HyperMPV
+
+The project is now called **HyperMPV** (previously MPVonCrack).
+
+### Added
+
+- **LSFG frame generation** â€” x2 / x3 / x4 "smooth", "video FPS" and
+  "every refresh" modes in the Frame Interpolation menu, running inside mpv's
+  GPU renderer after any upscaler (`scripts/Custom_LSFG_3_1.lua`,
+  `vs/FrameInterpolation/LSFG/`). Uses the shaders from your own Lossless
+  Scaling installation; nothing from it is bundled.
+- **Continue on tablet** â€” `scripts/Custom_Upscale_Bridge_Handoff.lua` lets
+  [Upscale Bridge](https://github.com/Kristijan1001/Upscale-Bridge) continue
+  the current video and playlist on an Android tablet and hand it back.
+- `bridge-engine/` â€” a GPU-enabled mpv build used by Upscale Bridge's PC engine.
+
+### Changed
+
+- Updated `mpv.exe` (newer FFmpeg) and `yt-dlp.exe`.
+- TorBox streaming fixes.
+
 ## 2026-08-19
 
 ### Added
 
-- **`scripts/Custom_Twitch_AdBlock.lua`** — blocks Twitch ads.
+- **`scripts/Custom_Twitch_AdBlock.lua`** â€” blocks Twitch ads.
 
   Twitch uses server-side ad insertion: ad segments are stitched into the same
   HLS stream, off the same CDN, with the same URL shape as the real content.
   There is nothing to pattern-match, which is why uBlock-style filter lists do
   nothing here. The only thing that works is fetching a *different* master
-  playlist — one requested without your auth token — from a public proxy.
+  playlist â€” one requested without your auth token â€” from a public proxy.
 
   On load it rewrites `twitch.tv/<channel>` to that playlist. Only the master
   playlist goes through the proxy; every variant playlist inside it points
@@ -23,25 +44,25 @@ first entry here is in the commit log.
 
   Two things worth knowing:
   - **Live rewind does not work while this is active.** The proxy playlist is
-    not seekable. `force-seekable=yes` was tried and rejected — it flips the
+    not seekable. `force-seekable=yes` was tried and rejected â€” it flips the
     `seekable` property to yes but real seeks still fail, so it only made the
     UI lie.
   - The playlist request must carry `allow_source=true` or the proxies return
     transcodes only. Measured on a live channel: without it the playlist topped
     out at 1280x720; with it, 1920x1080.
 
-- **`scripts/Custom_Kick_Live_Timeline.lua`** — honest seek bar on Kick.
+- **`scripts/Custom_Kick_Live_Timeline.lua`** â€” honest seek bar on Kick.
 
   Kick live streams came through ytdl_hook advertising the full elapsed stream
   time as a seekable duration. Measured on a live channel: mpv reported
   `duration = 16928s` (4h42m) with `seekable=yes`, while only ~6.5s was really
-  buffered — so uosc drew a four-and-a-half-hour scrubber over about six
+  buffered â€” so uosc drew a four-and-a-half-hour scrubber over about six
   seconds of real data, and dragging anywhere else did nothing.
 
   Opening Kick's HLS URL directly instead reports only what mpv actually has:
   `duration = 15.7s`, `seekable=no`, same stream at the same moment.
 
-  Live channels only — `kick.com/video/...` VODs, clips and browse pages are
+  Live channels only â€” `kick.com/video/...` VODs, clips and browse pages are
   left to ytdl_hook, where a full seekable timeline is correct.
 
   This is **not** an ad blocker. Kick's live playlist carries no stitched ads
@@ -57,7 +78,7 @@ first entry here is in the commit log.
 - **TorBox: opening a folder of `.torrent` files could freeze mpv for minutes.**
 
   `process()` uploads every `.torrent` in the folder before playing the one you
-  opened, and each got its own readiness poll of 150 × 2s. A folder of nine
+  opened, and each got its own readiness poll of 150 Ã— 2s. A folder of nine
   uncached torrents was a 45-minute worst case. Four changes:
 
   - Only the torrent you actually opened gets the ~5 minute wait. The rest of
@@ -78,7 +99,7 @@ first entry here is in the commit log.
 
   The profile condition matched `^https?://`, but the TorBox script writes
   `torbox://<id>/<id>` into the playlist and only swaps in the real https URL
-  later, in its `on_load` hook — so `path` was never https and the profile
+  later, in its `on_load` hook â€” so `path` was never https and the profile
   never fired. Real-Debrid was covered, because its playlist entries are real
   `https://real-debrid.com/d/` links.
 
@@ -86,7 +107,7 @@ first entry here is in the commit log.
   with no `rw_timeout` override a stalled socket sat on mpv's 60s
   `network-timeout` default, while RD recovered in ~5s. The condition now also
   matches `^torbox://`, with a scoped `network-timeout = 15` inside the profile
-  (verified scoped — the global property still reads 60 at idle).
+  (verified scoped â€” the global property still reads 60 at idle).
 
   Worth remembering generally: a `profile-cond` on `p.path` sees the *playlist
   entry*, not whatever a script later puts in `stream-open-filename`.

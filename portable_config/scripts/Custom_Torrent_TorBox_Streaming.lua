@@ -538,8 +538,17 @@ mp.add_hook("on_load", 50, function()
         end
     end
 
-    if stream_url then
-        msg.info("Resolved URL: " .. stream_url)
+    if type(stream_url) == "string" and stream_url:match("^https?://") then
+        -- Use ordinary ranged reads. Capping response sizes can truncate valid
+        -- chunked responses in this FFmpeg build; reconnect at the byte offset.
+        -- Set this after resolving torbox://, before the real stream is opened.
+        mp.set_property("file-local-options/stream-lavf-o",
+            "reconnect=1,reconnect_streamed=0,reconnect_on_network_error=1," ..
+            "reconnect_delay_max=2,timeout=5000000,rw_timeout=5000000," ..
+            "short_seek_size=1,multiple_requests=0")
+        -- Explicit FFmpeg timeout also bounds TCP/TLS reads to five seconds.
+        mp.set_property_number("file-local-options/network-timeout", 15)
+        msg.info("Resolved TorBox stream; HTTP byte recovery enabled")
         mp.set_property("stream-open-filename", stream_url)
     else
         msg.error("Failed to resolve link after 3 attempts.")

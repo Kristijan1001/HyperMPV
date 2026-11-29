@@ -41,3 +41,7 @@ desktop.ini
 .tmp.drivedownload/
 __pycache__/
 *.pyc
+
+# ─── Local junk ───────────────────────────────────────────────────────────
+yt-dlp - Copy.exe
+portable_config/vs/FrameInterpolation/OLD/
