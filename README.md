@@ -75,6 +75,7 @@ Same player, minus the CUDA runtime. Everything works except neural upscaling an
 - [What's in the box](#whats-in-the-box)
 - [Requirements](#requirements)
 - [Setup](#setup)
+- [Jellyfin — play your library in HyperMPV](#jellyfin--play-your-library-in-hypermpv)
 - [Debrid setup — Real-Debrid & TorBox](#debrid-setup--real-debrid--torbox)
 - [Streaming torrents & magnets](#streaming-torrents--magnets)
 - [`.strm` bulk playlists](#strm-bulk-playlists)
@@ -110,6 +111,7 @@ Same player, minus the CUDA runtime. Everything works except neural upscaling an
 | 🖥️ | NVIDIA RTX Video Super Resolution + RTX True HDR (SDR→HDR) | `input_uosc.conf`, `Custom_NVIDIA_RTX_HDR.lua` |
 | 🧹 | Denoise, deinterlace, grain removal, anti-aliasing presets | `vs/Cleaning/` |
 | 📺 | `.strm` bulk playlists with smart episode sorting (Jellyfin-friendly) | `scripts/Custom_Bulk_STRM_Files_Player.lua` |
+| 🍿 | Plays your **Jellyfin** library via Jellyfin MPV Shim, with every preset — [setup](#jellyfin--play-your-library-in-hypermpv) | `scripts/Custom_Jellyfin_HTTP_Resilience.lua`, `Custom_Hide_uosc_In_Jellyfin_Browser.lua` |
 | 🥽 | 360° / VR video with mouse-look | `scripts/mpv360.lua` |
 | 📱 | Picture-in-Picture / vertical phone mode with edge snapping | `scripts/Custom_Phone_PiP_Mode.lua` |
 | 🖱️ | Scroll-wheel playlist navigation that skips folder headers and saves resume points | `scripts/Custom_Torrent_Unified_Navigation.lua` |
@@ -153,6 +155,59 @@ Only needed if you cloned the repo instead of taking the full build, and only if
 4. Restart mpv and press `F1` on a video.
 
 > The first press of any AI preset looks like a freeze — mpv is compiling a TensorRT engine for your specific GPU. It happens once per preset, then it's instant forever.
+
+---
+
+## Jellyfin — play your library in HyperMPV
+
+HyperMPV doesn't talk to Jellyfin by itself — **[Jellyfin MPV Shim](https://github.com/jellyfin/jellyfin-mpv-shim)** does. The Shim makes your PC show up as a cast target in Jellyfin; when you play something on it, the Shim opens the original file in **HyperMPV**, so every upscaler, shader and frame-generation preset works on your library.
+
+The Shim ships with its own mpv. The whole trick is to make it launch **HyperMPV instead**, and to stop it from overwriting HyperMPV's config.
+
+### 1. Install the Shim
+
+Install Jellyfin MPV Shim from its [Releases](https://github.com/jellyfin/jellyfin-mpv-shim/releases), start it once and sign in to your server. Then **quit it from the tray** before editing its config — it saves its settings while running and can overwrite your changes.
+
+### 2. Point it at HyperMPV
+
+Open the Shim's `conf.json` — `%APPDATA%\jellyfin-mpv-shim\conf.json` (or `config\conf.json` next to the Shim if you use the portable launcher below) — and set:
+
+| Setting | Value | Why |
+|---|---|---|
+| `mpv_ext` | `true` | Use an external mpv instead of the Shim's built-in one |
+| `mpv_ext_path` | `"C:\\Path\\To\\HyperMPV\\mpv.exe"` | That external mpv is HyperMPV (JSON needs double backslashes) |
+| `mpv_ext_start` | `true` | The Shim starts HyperMPV itself when you cast to it |
+| `mpv_ext_no_ovr` | `true` | **The important one.** Without it the Shim overwrites `mpv.conf` / `input.conf` and your presets, uosc and key bindings are gone |
+| `mpv_ext_ipc` | `""` | Leave empty — the Shim creates the control pipe and HyperMPV's scripts reuse it |
+| `always_transcode` | `false` | Never transcode … |
+| every `transcode_*` option (`transcode_hevc`, `transcode_hi10p`, `transcode_hdr`, `transcode_4k`, `transcode_av1`, `transcode_dolby_vision`) | `false` | … the upscalers need the original video, not a server-side re-encode |
+| `remote_kbps` | `2147483` | Maximum bitrate, so Jellyfin never lowers the stream quality |
+| `direct_paths`, `remote_direct_paths` | `true` | When the file's path is reachable from your PC, play it directly instead of streaming |
+| `fullscreen`, `raise_mpv` | `true` | Optional — open fullscreen and in front |
+
+### 3. Play
+
+Start the Shim again. In Jellyfin (web, phone or TV), tap the **cast** icon, pick your PC (the name in `player_name`) and play — HyperMPV opens with the episode.
+
+### Portable Shim config (optional)
+
+To keep the Shim's settings in its own folder instead of `%APPDATA%`, start it with a small `.bat` placed next to `run.exe`:
+
+```bat
+@echo off
+set "SHIMDIR=%~dp0"
+start "" "%SHIMDIR%run.exe" --config "%SHIMDIR%config"
+```
+
+### What HyperMPV already does for the Shim
+
+Nothing to set up — these are in `portable_config/scripts/`:
+
+- `Custom_Hide_uosc_In_Jellyfin_Browser.lua` — hides uosc while the Shim's in-window library browser is open, so the two UIs don't overlap.
+- `Custom_Jellyfin_HTTP_Resilience.lua` — reconnects and resumes when a stream from a local Jellyfin server (`localhost:8096`) stalls.
+- `Custom_Upscale_Bridge_Handoff.lua` — reuses the Shim's control pipe, so a Jellyfin episode playing in HyperMPV can **Continue on tablet** with [Upscale Bridge](https://github.com/Kristijan1001/Upscale-Bridge).
+
+> Streaming debrid content through Jellyfin with the Gelato plugin? See [Jellyfin-Gelatio-MPVShim-Plugin-Fix](https://github.com/Kristijan1001/Jellyfin-Gelatio-MPVShim-Plugin-Fix) to make it work with the Shim.
 
 ---
 
