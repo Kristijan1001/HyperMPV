@@ -43,17 +43,17 @@ Two ways to get it:
 
 ### 🟢 [Download the full build →](https://github.com/Kristijan1001/HyperMPV/releases/latest)
 
-Everything, including the NVIDIA CUDA runtime. Grab **all three `HyperMPV-FULL` parts into one folder**, right-click the `.001`, extract, run `mpv.exe`. AI upscaling works immediately, nothing else to set up.
+Everything, including the NVIDIA CUDA runtime. Grab **both `HyperMPV-FULL` parts into one folder**, right-click the `.001`, extract, run `mpv.exe`. AI upscaling works immediately, nothing else to set up.
 
 *(It's in parts because GitHub caps one file at 2 GB — 7-Zip rejoins them on its own. Windows 11 opens `.7z` natively; otherwise get [7-Zip](https://www.7-zip.org/).)*
 
-### ⚪ Or clone the repo *(~1.2 GB)*
+### ⚪ Or clone the repo *(~1.5 GB)*
 
 ```bash
 git clone https://github.com/Kristijan1001/HyperMPV.git
 ```
 
-Same player, minus the CUDA runtime. Everything works except neural upscaling and RIFE — for those, add the `HyperMPV-vsmlrt-cuda` parts from [Releases](https://github.com/Kristijan1001/HyperMPV/releases/latest) as described in [Setup](#setup).
+Same player, minus the CUDA runtime. Everything works except neural upscaling and RIFE — for those, add the `HyperMPV-vsmlrt-cuda` parts from the [v2.3 release](https://github.com/Kristijan1001/HyperMPV/releases/tag/v2.3) (the CUDA runtime hasn't changed) as described in [Setup](#setup).
 
 ---
 
@@ -134,7 +134,7 @@ That's it. Playback, GLSL shaders, live chat, PiP and VR all work immediately.
 
 Only needed if you cloned the repo instead of taking the full build, and only if you want the neural upscaling or RIFE interpolation.
 
-1. Download **`HyperMPV-vsmlrt-cuda.7z.001`** and **`.002`** from [Releases](https://github.com/Kristijan1001/HyperMPV/releases/latest) into the same folder.
+1. Download **`HyperMPV-vsmlrt-cuda.7z.001`** and **`.002`** from [Releases](https://github.com/Kristijan1001/HyperMPV/releases/tag/v2.3) into the same folder.
 2. Right-click the `.001` and extract.
 3. Move the `vsmlrt-cuda` folder into `vs-plugins/`, so you have `vs-plugins/vsmlrt-cuda/nvinfer_10.dll`.
 4. Restart mpv and press `F1` on a video.
@@ -853,7 +853,7 @@ These fire on their own, no key needed:
 ## Troubleshooting
 
 **AI upscaling does nothing / errors out**
-First check you actually have the CUDA runtime: there should be a `vs-plugins/vsmlrt-cuda/` folder containing `nvinfer_10.dll`. If it's missing you took the repo download — grab the `vsmlrt-cuda` parts from [Releases](https://github.com/Kristijan1001/HyperMPV/releases/latest) and drop that folder into `vs-plugins/`. See [Setup](#setup).
+First check you actually have the CUDA runtime: there should be a `vs-plugins/vsmlrt-cuda/` folder containing `nvinfer_10.dll`. If it's missing you took the repo download — grab the `vsmlrt-cuda` parts from [Releases](https://github.com/Kristijan1001/HyperMPV/releases/tag/v2.3) and drop that folder into `vs-plugins/`. See [Setup](#setup).
 
 If it *is* there: are you on an NVIDIA RTX card? And are you out of VRAM — lower `H_Pre`, or set `St_Eng = True` and cap `Ws_Size`.
 
