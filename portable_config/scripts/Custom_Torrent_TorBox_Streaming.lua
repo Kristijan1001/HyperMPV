@@ -1,9 +1,11 @@
 -- TorBox Unified Streamer
--- VERSION: 2.0 - Provider-gated, Windows-safe waits, real caching support
+-- VERSION: 2.1 - Magnet links too (forwarded by the magnet script)
 --
 -- Streams .torrent files through TorBox, mirroring the Real-Debrid script's
 -- workflow: open one .torrent and every .torrent in that folder becomes a
 -- playlist, with each torrent name as a header row above its episodes.
+-- Magnet links (paste, .magnet files, magnet URIs) arrive from
+-- Custom_Torrent_Magnet_Streaming.lua when the provider is TorBox.
 --
 -- ONLY ACTIVE when script-opts/debrid.conf says provider=torbox. The
 -- Real-Debrid streamer hooks the same "start-file" event on *.torrent and also
@@ -328,34 +330,13 @@ local function create_stable_playlist()
 end
 
 -- ===== CORE PROCESS =====
-local function process_torrent_with_api(t_path, is_target)
-    msg.info("Processing torrent: " .. get_filename(t_path))
 
-    local res = curl_multipart_upload(API_BASE .. "/torrents/createtorrent", t_path,
-        {Authorization = "Bearer " .. TB_API})
-    local json_res = res and utils.parse_json(res)
-
-    if not json_res or not json_res.success then
-        local detail = (json_res and json_res.detail) or "Unknown error"
-        msg.error("Upload failed: " .. detail)
-        -- Surface it on screen too. msg.error only reaches the log, and log-file
-        -- is normally off, so a refusal used to look exactly like a hang.
-        mp.osd_message("TorBox refused " .. get_filename(t_path) .. "\n" .. detail, 5)
-        if is_permanent_error(detail) then
-            return nil, detail   -- caller caches this so we stop re-asking
-        end
-        return nil
-    end
-
-    local tid = json_res.data and json_res.data.torrent_id
-    if not tid then return nil end
-
-    local files = nil
-    local short_name = get_filename(t_path):gsub("%.torrent$", "")
-
-    -- Poll until TorBox reports the torrent is usable. A torrent already cached
-    -- on TorBox satisfies this on the first pass; one it has to fetch shows live
-    -- progress instead of silently timing out after 10 seconds.
+-- Poll until TorBox reports the torrent is usable. A torrent already cached
+-- on TorBox satisfies this on the first pass; one it has to fetch shows live
+-- progress instead of silently timing out after 10 seconds.
+-- Returns files, torrent_name - or nil when it failed or is still caching.
+local function wait_for_files(tid, short_name, is_target)
+    local files, t_name = nil, nil
     local poll_max = is_target and POLL_MAX_TARGET or POLL_MAX_OTHER
     local unreadable = 0
 
@@ -369,6 +350,7 @@ local function process_torrent_with_api(t_path, is_target)
             local t_data = info_json.data
             if t_data.download_finished or t_data.download_state == "cached" or t_data.download_present then
                 files = t_data.files
+                t_name = t_data.name
                 break
             end
 
@@ -410,19 +392,162 @@ local function process_torrent_with_api(t_path, is_target)
         end
         return nil
     end
+    return files, t_name
+end
 
+-- Playable files of a TorBox torrent, naturally sorted.
+local function video_files(files)
     local v_files = {}
-    for _, f in ipairs(files) do
+    for _, f in ipairs(files or {}) do
         if is_video(f.name) then
             table.insert(v_files, {id = f.id, path = f.name})
         end
     end
-
-    if #v_files == 0 then return nil end
     table.sort(v_files, natural_sort)
+    return v_files
+end
 
+local function process_torrent_with_api(t_path, is_target)
+    msg.info("Processing torrent: " .. get_filename(t_path))
+
+    local res = curl_multipart_upload(API_BASE .. "/torrents/createtorrent", t_path,
+        {Authorization = "Bearer " .. TB_API})
+    local json_res = res and utils.parse_json(res)
+
+    if not json_res or not json_res.success then
+        local detail = (json_res and json_res.detail) or "Unknown error"
+        msg.error("Upload failed: " .. detail)
+        -- Surface it on screen too. msg.error only reaches the log, and log-file
+        -- is normally off, so a refusal used to look exactly like a hang.
+        mp.osd_message("TorBox refused " .. get_filename(t_path) .. "\n" .. detail, 5)
+        if is_permanent_error(detail) then
+            return nil, detail   -- caller caches this so we stop re-asking
+        end
+        return nil
+    end
+
+    local tid = json_res.data and json_res.data.torrent_id
+    if not tid then return nil end
+
+    local short_name = get_filename(t_path):gsub("%.torrent$", "")
+    local files = wait_for_files(tid, short_name, is_target)
+    if not files then return nil end
+
+    local v_files = video_files(files)
+    if #v_files == 0 then return nil end
     return {id = tid, name = get_filename(t_path), files = v_files}
 end
+
+-- ===== MAGNET LINKS =====
+-- Custom_Torrent_Magnet_Streaming.lua owns magnet input (clipboard paste,
+-- .magnet files, magnet URIs opened directly). When the provider is TorBox it
+-- forwards the magnets here via "script-message tb-play-magnets", so a magnet
+-- follows the same provider switch as a .torrent file.
+
+local function magnet_infohash(magnet)
+    local h = magnet:match("[Xx][Tt]=urn:bt[im]h:([%w]+)")
+    return h and h:lower() or nil
+end
+
+local function magnet_label(magnet)
+    local dn = magnet:match("[&?]dn=([^&]+)")
+    if dn then
+        dn = dn:gsub("%+", " "):gsub("%%(%x%x)", function(x) return string.char(tonumber(x, 16)) end)
+        return dn
+    end
+    local h = magnet_infohash(magnet)
+    return "Magnet " .. (h and h:sub(1, 8) or "")
+end
+
+-- TorBox's createtorrent accepts a "magnet" field instead of a file.
+-- --form-string keeps curl from treating '@', '<' or ';' in the link specially.
+local function create_magnet(magnet)
+    local res = utils.subprocess({
+        args = {"curl", "-s", "-L", "-X", "POST",
+            "-H", "Authorization: Bearer " .. TB_API,
+            "--form-string", "magnet=" .. magnet,
+            "-F", "seed=1",
+            API_BASE .. "/torrents/createtorrent"},
+        cancellable = false, playback_only = false
+    })
+    local out = (res and res.status == 0) and res.stdout or nil
+    return out and utils.parse_json(out)
+end
+
+local function process_magnets(magnets)
+    if torrent_data.processing then
+        mp.osd_message("TorBox is still busy with the previous request", 3)
+        return
+    end
+    if TB_API == "" then
+        mp.osd_message("TorBox: no API token set\nAdd api_key=... to script-opts/torbox.conf", 6)
+        return
+    end
+    torrent_data.processing = true
+    mp.set_property("pause", "yes")
+
+    local cache = load_cache()
+    local needs_save = false
+    torrent_data.all_torrents = {}
+
+    for i, magnet in ipairs(magnets) do
+        local hash = magnet_infohash(magnet)
+        local key = hash and ("magnet:" .. hash) or nil
+        local label = magnet_label(magnet)
+        local cached = key and cache[key] or nil
+
+        if cached and cached.rejected then
+            mp.osd_message("TorBox refused this magnet before:\n" .. cached.rejected, 5)
+        elseif cached then
+            table.insert(torrent_data.all_torrents, cached)
+        else
+            mp.osd_message("Adding magnet to TorBox...\n" .. label, 30)
+            local j = create_magnet(magnet)
+            if not j or not j.success then
+                local detail = (j and j.detail) or "Unknown error"
+                msg.error("Magnet refused: " .. detail)
+                mp.osd_message("TorBox refused the magnet\n" .. detail, 5)
+                if key and is_permanent_error(detail) then
+                    cache[key] = {rejected = detail}
+                    needs_save = true
+                end
+            else
+                local tid = j.data and j.data.torrent_id
+                local files, t_name = nil, nil
+                if tid then files, t_name = wait_for_files(tid, label, i == 1) end
+                local v_files = video_files(files)
+                if #v_files > 0 then
+                    local info = {id = tid, name = (t_name and t_name ~= "") and t_name or label, files = v_files}
+                    table.insert(torrent_data.all_torrents, info)
+                    if key then
+                        cache[key] = info
+                        needs_save = true
+                    end
+                elseif files then
+                    mp.osd_message("TorBox: no playable files in\n" .. label, 4)
+                end
+            end
+        end
+    end
+
+    if needs_save then save_cache(cache) end
+    if #torrent_data.all_torrents > 0 then
+        torrent_data.initial_target = torrent_data.all_torrents[1].name
+        create_stable_playlist()
+        mp.osd_message("", 1)
+    end
+    torrent_data.processing = false
+end
+
+mp.register_script_message("tb-play-magnets", function(text)
+    local magnets = {}
+    for m in (text or ""):gmatch("magnet:%?[^%s\"'<>]+") do table.insert(magnets, m) end
+    if #magnets == 0 then
+        mp.osd_message("No magnet link found", 3)
+        return
+    end
+    process_magnets(magnets)
+end)
 
 local function process(start_path)
     if torrent_data.processing then return end
@@ -582,4 +707,4 @@ end)
 if TB_API == "" then
     msg.warn("TorBox streamer loaded without a token (script-opts/torbox.conf)")
 end
-msg.info("TorBox Streamer v2.0 loaded (provider=" .. active_provider() .. ")")
+msg.info("TorBox Streamer v2.1 loaded (provider=" .. active_provider() .. ")")

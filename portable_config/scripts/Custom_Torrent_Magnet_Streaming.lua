@@ -1,7 +1,9 @@
 -- Real-Debrid Magnet Streamer
--- VERSION: 2.1 - Reuses in-progress torrents by infohash (no duplicate re-adds)
+-- VERSION: 2.2 - Follows the debrid provider switch (TorBox gets the magnet)
 --
 -- Plays magnet links through Real-Debrid, mirroring the .torrent workflow.
+-- When the provider is TorBox, magnets are forwarded to
+-- Custom_Torrent_TorBox_Streaming.lua instead ("tb-play-magnets").
 -- Input methods:
 --   1. Clipboard  : press Ctrl+Shift+M (or uosc menu "Paste & Play Magnet")
 --   2. .magnet file: open a text file ending in .magnet holding one magnet per line
@@ -522,10 +524,38 @@ local function start_resolver(magnet)
     end)
 end
 
+-- ===== PROVIDER GATE =====
+-- Magnets follow the same Real-Debrid / TorBox switch as .torrent files
+-- (script-opts/debrid.conf, menu: Streaming > Switch Provider). Re-read on
+-- every use so a switch takes effect without restarting mpv.
+local PROVIDER_CONF = mp.command_native({"expand-path", "~~/script-opts/debrid.conf"})
+
+local function active_provider()
+    -- get_property_native: user-data comes back JSON-quoted from get_property.
+    local p = mp.get_property_native("user-data/debrid/provider")
+    if type(p) == "string" and p ~= "" then return p end
+    local f = io.open(PROVIDER_CONF, "r")
+    if f then
+        for line in f:lines() do
+            local v = line:match("^%s*provider%s*=%s*(%S+)")
+            if v then f:close() return v:lower() end
+        end
+        f:close()
+    end
+    return "realdebrid"
+end
+
 -- Entry point: resolve a list of magnets (cache-first) and play/append them.
+-- Every input path (clipboard, .magnet file, magnet URI) comes through here.
 local function process_magnets(magnets, target)
     if #magnets == 0 then
         osd("No magnet link found", 4)
+        return
+    end
+    if active_provider() == "torbox" then
+        -- TorBox handles it: Custom_Torrent_TorBox_Streaming.lua owns that API.
+        osd(("Sending %d magnet(s) to TorBox…"):format(#magnets), 3)
+        mp.commandv("script-message", "tb-play-magnets", table.concat(magnets, "\n"))
         return
     end
     magnet_data.initial_target = target
@@ -634,4 +664,4 @@ mp.register_script_message("magnet-show-cache-info", function()
     osd("Cache contains " .. count .. " magnet(s)", 3)
 end)
 
-msg.info("Real-Debrid Magnet Streamer v2.1 loaded")
+msg.info("Magnet Streamer v2.2 loaded (follows the debrid provider switch)")

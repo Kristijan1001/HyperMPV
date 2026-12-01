@@ -296,6 +296,8 @@ Four ways in:
 3. **A `.magnet` text file** — one magnet per line, open it in mpv.
 4. **A raw `magnet:?xt=...` URI** from the command line or a browser handler.
 
+**Real-Debrid or TorBox — whichever you selected.** Magnets follow the same provider switch as `.torrent` files (menu: Streaming → Switch Provider). With TorBox selected, this script hands the magnet to `Custom_Torrent_TorBox_Streaming.lua`, which adds it to TorBox, shows the caching progress and builds the playlist. The rest of this section describes the Real-Debrid path.
+
 Because RD doesn't dedupe magnets by infohash, this script does extra work:
 
 - **`find_existing_torrent(hash)`** queries `GET /torrents` *before* adding anything. If you already started caching this magnet in a previous session, it reattaches to that download instead of starting a duplicate from 0%.
@@ -310,6 +312,8 @@ Because RD doesn't dedupe magnets by infohash, this script does extra work:
 | Menu → Streaming | Show / clear magnet cache |
 
 ### TorBox — `Custom_Torrent_TorBox_Streaming.lua`
+
+Handles `.torrent` files **and magnet links** (magnets are forwarded by the magnet script when TorBox is selected).
 
 Set `provider=torbox` (or hit `Ctrl+Shift+D`) and `.torrent` files go through TorBox instead. Same workflow: double-click a torrent, the whole folder becomes a playlist.
 
