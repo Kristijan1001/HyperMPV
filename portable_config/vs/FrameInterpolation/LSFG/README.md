@@ -1,3 +1,10 @@
+# LSFG 3.1 and LSFG 4
+
+HyperMPV's `mpv.exe` generates frames inside its own renderer; this folder is the
+VapourSynth version of the same thing, used as a fallback and by Upscale Bridge.
+`jub_lsfg.interpolate(clip, 2, version="4")` selects LSFG 4, which needs Lossless
+Scaling 3.3 or newer. The default here is 3.1. The notes below were written for 3.1.
+
 # LSFG 3.1 inside desktop PlayKit MPV
 
 Open **Frame Interpolation > LSFG 3.1** in the desktop MPV menu after reopening

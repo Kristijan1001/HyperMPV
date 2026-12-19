@@ -106,7 +106,7 @@ Same player, minus the CUDA runtime. Everything works except neural upscaling an
 | ⏱️ | Kick live streams show a seek bar of what's *actually* buffered, not a fake 4-hour one | `scripts/Custom_Kick_Live_Timeline.lua` |
 | 🔍 | Real-time neural upscaling — Real-ESRGAN, AnimeJaNai, Real-CUGAN, ArtCNN | `vs/Upscale/` |
 | 🎞️ | Real-time frame interpolation — RIFE 4.6 / 4.25 / 4.26, 2× and 3× | `vs/FrameInterpolation/` |
-| 🌀 | **LSFG frame generation** (Lossless Scaling) x2 / x3 / x4, inside mpv's renderer — bring your own copy of Lossless Scaling | `scripts/Custom_LSFG_3_1.lua`, `vs/FrameInterpolation/LSFG/` |
+| 🌀 | **LSFG 4 and LSFG 3.1 frame generation** (Lossless Scaling) x2 / x3 / x4, inside mpv's renderer — bring your own copy of Lossless Scaling | `scripts/Custom_LSFG_3_1.lua`, `vs/FrameInterpolation/LSFG/` |
 | ✨ | 30+ GLSL shaders — Anime4K, FSRCNNX, NNEDI3, AMD FSR, adaptive sharpening | `shaders/` |
 | 🖥️ | NVIDIA RTX Video Super Resolution + RTX True HDR (SDR→HDR) | `input_uosc.conf`, `Custom_NVIDIA_RTX_HDR.lua` |
 | 🧹 | Denoise, deinterlace, grain removal, anti-aliasing presets | `vs/Cleaning/` |
@@ -130,7 +130,7 @@ Same player, minus the CUDA runtime. Everything works except neural upscaling an
 | **AI upscaling + RIFE** | **NVIDIA only**, RTX 20-series or newer. The `.vpy` presets use TensorRT. |
 | **VRAM** | 6 GB minimum for 1080p→4K ESRGAN, 8 GB+ comfortable |
 | **RTX VSR / True HDR** | RTX 20-series+, enabled in the NVIDIA Control Panel |
-| **LSFG frame generation** | Your own [Lossless Scaling](https://store.steampowered.com/app/993090/Lossless_Scaling/) (Steam). Its shaders are read from your installed `Lossless.dll`; nothing from it is included |
+| **LSFG frame generation** | Your own [Lossless Scaling](https://store.steampowered.com/app/993090/Lossless_Scaling/) (Steam). Its shaders are read from your installed `Lossless.dll`; nothing from it is included. **LSFG 4** needs Lossless Scaling 3.3 or newer; LSFG 3.1 works with any recent version |
 | **Torrent streaming** | A paid **Real-Debrid** *or* **TorBox** account + API token. Free tiers can't stream. |
 
 **On AMD or Intel?** Everything works except the `vs/` AI presets. Use the GLSL shaders instead — Anime4K AIO (`Ctrl+0`) is genuinely excellent and costs a fraction of the performance.
@@ -643,9 +643,22 @@ The **Frame Interpolation** menu also offers LSFG — the frame generation from 
 | `LSFG x2 / x3 / x4 smooth` | The lowest rate of at least N× the video FPS that divides your refresh rate evenly — even frame pacing |
 | `LSFG x2 / x3 / x4 video FPS` | Exactly N× the video FPS (uneven pacing unless your refresh rate is a multiple) |
 | `LSFG every refresh (max)` | One generated image per display refresh |
-| `LSFG Status` | A small overlay with the measured input and output rates |
+| `LSFG version` | **LSFG 4** (default) or **LSFG 3.1**. Switches while the video plays and is remembered |
+| `LSFG Status` | A small overlay with the version in use and the measured input and output rates |
 
-**You need your own Lossless Scaling.** HyperMPV doesn't include anything from it: the host reads the shaders from `C:\Program Files (x86)\Steam\steamapps\common\Lossless Scaling\Lossless.dll`. Set `JUB_LSFG_DLL` if yours lives elsewhere. The `LSFG_3_1_x*.vpy` presets are the VapourSynth fallback for builds without the renderer integration.
+**LSFG 4 or 3.1?** LSFG 4 handles big movements, uncovered areas and on-screen logos better. It does almost all of its work once per video frame, so it costs more than 3.1 at x2 and less from about x4 on. Time per video frame at 4K on an RTX 5080:
+
+| | LSFG 3.1 | LSFG 4 |
+|---|---|---|
+| x2 | 1.8 ms | 3.3 ms |
+| x3 | 3.1 ms | 3.6 ms |
+| x4 | 4.3 ms | 4.0 ms |
+
+On mpv's default Direct3D 11 renderer, HyperMPV runs the original shaders directly, and the generated frames match Lossless Scaling's own output pixel for pixel. `gpu-api=vulkan` works too, a little slower.
+
+**Lossless Scaling 3.3 needs HyperMPV v2.5 or newer.** That update changed how its shaders are stored, so LSFG in v2.4 stops with "missing resource 353". If your Lossless Scaling is older than 3.3, LSFG 4 isn't in it and HyperMPV uses 3.1 by itself.
+
+**You need your own Lossless Scaling.** HyperMPV doesn't include anything from it: the shaders are read from `C:\Program Files (x86)\Steam\steamapps\common\Lossless Scaling\Lossless.dll`. Set `JUB_LSFG_DLL` if yours lives elsewhere. The `LSFG_3_1_x*.vpy` presets are the VapourSynth fallback for builds without the renderer integration.
 
 ### Cleaning presets — `vs/Cleaning/`
 
@@ -985,7 +998,7 @@ Nearly all the groundwork here is other people's, and it's very good work:
 
 The custom Lua — Real-Debrid streaming, magnet streaming, the live chat overlay, unified navigation, `.strm` handling, PiP, RTX HDR ordering — is mine.
 
-mpv is GPLv2+; the bundled components keep their own licenses.
+mpv is GPLv2+; the bundled components keep their own licenses. The changes to mpv's source are in `native-lsfg-licenses/mpv-lsfg-source.patch` (on top of [ArcheyChen/mpv-lsfg-vk](https://github.com/ArcheyChen/mpv-lsfg-vk) `edbea27`), and the LSFG host's source is in [Upscale Bridge](https://github.com/Kristijan1001/Upscale-Bridge/tree/main/pc/native/patches).
 
 ---
 

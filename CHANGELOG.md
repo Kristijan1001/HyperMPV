@@ -3,6 +3,32 @@
 Notable changes to the config and the custom scripts. Anything older than the
 first entry here is in the commit log.
 
+## 2026-12-19 — v2.5
+
+### Added
+
+- **LSFG 4** — the new frame generation of Lossless Scaling 3.3, next to
+  LSFG 3.1. Pick one under Frame Interpolation > LSFG version; it switches
+  while the video plays and is remembered
+  (`script-opts/jub_lsfg.conf`, mpv option `--lsfg-version`). With an older
+  Lossless Scaling that has no LSFG 4, 3.1 is used automatically.
+- The modified mpv source as a patch, in `native-lsfg-licenses/`.
+
+### Fixed
+
+- **LSFG did not start with Lossless Scaling 3.3** ("missing resource 353").
+  That update removed the Vulkan copies of the shaders. HyperMPV now uses the
+  Direct3D originals: directly on the default Direct3D 11 renderer, translated
+  on Vulkan.
+- **LSFG 3.1 picture quality**: the coarsest motion level read the wrong
+  texture, and the first stages weren't told they were first. Generated frames
+  now match Lossless Scaling's own output on Direct3D 11.
+- **Uneven LSFG pacing in MKV files** whose frame rate divides the refresh rate
+  (30 or 60 fps at 120 Hz, 24 fps at 144 Hz). MKV rounds its timestamps to
+  whole milliseconds, and the x2 / x3 / x4 modes followed that rounding.
+- **Frame Interpolation > Heavy x3 (RIFE 4.26 x3)** pointed at a folder that
+  doesn't exist and never started.
+
 ## 2026-12-01
 
 ### Fixed
