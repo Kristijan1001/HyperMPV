@@ -54,9 +54,11 @@ The **entire player** lives here — `mpv.exe`, `yt-dlp.exe`, a bundled Python, 
 
 Two ways to get it:
 
-### 🟢 [Download the full build →](https://github.com/Kristijan1001/HyperMPV/releases/latest)
+### 🟢 [Download the full build →](https://github.com/Kristijan1001/HyperMPV/releases/tag/v2.5)
 
 Everything, including the NVIDIA CUDA runtime. Grab **both `HyperMPV-FULL` parts into one folder**, right-click the `.001`, extract, run `mpv.exe`. AI upscaling works immediately, nothing else to set up.
+
+Then get the small update from [v2.5.1](https://github.com/Kristijan1001/HyperMPV/releases/tag/v2.5.1) and extract it over the folder.
 
 *(It's in parts because GitHub caps one file at 2 GB — 7-Zip rejoins them on its own. Windows 11 opens `.7z` natively; otherwise get [7-Zip](https://www.7-zip.org/).)*
 
@@ -658,6 +660,13 @@ On mpv's default Direct3D 11 renderer, HyperMPV runs the original shaders direct
 
 **Lossless Scaling 3.3 needs HyperMPV v2.5 or newer.** That update changed how its shaders are stored, so LSFG in v2.4 stops with "missing resource 353". If your Lossless Scaling is older than 3.3, LSFG 4 isn't in it and HyperMPV uses 3.1 by itself.
 
+**Turn V-Sync on for `mpv.exe` in your graphics driver, and don't cap its frame rate.** LSFG shows one image per display refresh, so it needs both:
+
+- **V-Sync: On.** In the NVIDIA Control Panel or NVIDIA app, add HyperMPV's `mpv.exe` under the program settings and set *Vertical sync* to *On*. With V-Sync forced off, LSFG videos froze before v2.5.1. Since v2.5.1 they keep playing (on the default Direct3D 11 renderer), but the image can tear.
+- **Max frame rate: Off.** A cap below your refresh rate costs frames: with a 117 fps limit on a 120 Hz screen, about 3 images per second are lost. A global limit counts too, unless you turn it off for `mpv.exe`.
+
+G-Sync and FreeSync can stay on.
+
 **You need your own Lossless Scaling.** HyperMPV doesn't include anything from it: the shaders are read from `C:\Program Files (x86)\Steam\steamapps\common\Lossless Scaling\Lossless.dll`. Set `JUB_LSFG_DLL` if yours lives elsewhere. The `LSFG_3_1_x*.vpy` presets are the VapourSynth fallback for builds without the renderer integration.
 
 ### Cleaning presets — `vs/Cleaning/`
@@ -947,6 +956,9 @@ It's compiling a TensorRT engine. Takes minutes. Once per preset. [Explanation.]
 
 **Stuttering with an upscale preset on**
 Your GPU can't keep up. Lower `H_Pre`, drop to a Lite model, or use GLSL shaders (`Ctrl+0`) instead.
+
+**The video freezes or stutters as soon as LSFG is on**
+Check the driver settings for `mpv.exe`: V-Sync has to be on and the frame rate limit off. [Details.](#lsfg-frame-generation--vsframeinterpolationlsfg) A total freeze with V-Sync off is fixed in v2.5.1.
 
 **"Real-Debrid: no API token set"**
 `script-opts/realdebrid.conf` is missing or still says `YOUR_TOKEN_HERE`. See [Debrid setup](#debrid-setup--real-debrid--torbox).

@@ -3,6 +3,20 @@
 Notable changes to the config and the custom scripts. Anything older than the
 first entry here is in the commit log.
 
+## 2026-12-20 — v2.5.1
+
+### Fixed
+
+- **LSFG froze the video when V-Sync was forced off** in the graphics driver.
+  mpv's `display-resample` timing relies on the driver waiting for the display;
+  with V-Sync off it doesn't, and playback nearly stood still. The player now
+  notices and keeps the pace itself (Direct3D 11, the default renderer). With
+  V-Sync on, nothing changes.
+
+### Documentation
+
+- README: the driver settings LSFG needs — V-Sync on, no frame rate limit.
+
 ## 2026-12-19 — v2.5
 
 ### Added

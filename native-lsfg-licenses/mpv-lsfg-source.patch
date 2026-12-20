@@ -71,6 +71,94 @@ index 0815d8c..077d1ce 100644
          double ratio = stats.total ? ((double)stats.interpolated / (double)stats.total) : 0.0;
          node_map_add_double(&node, "interp_ratio", ratio);
          *(struct mpv_node *)arg = node;
+diff --git a/video/out/d3d11/context.c b/video/out/d3d11/context.c
+index 70c5f49..479cb75 100644
+--- a/video/out/d3d11/context.c
++++ b/video/out/d3d11/context.c
+@@ -126,6 +126,13 @@ struct priv {
+     int64_t vsync_duration_qpc;
+     int64_t last_submit_qpc;
+ 
++    // See pace_presents(). Times in nanoseconds.
++    bool pace_active;
++    int pace_count;         // frames in the current measurement
++    int64_t pace_start;     // when it started
++    int64_t pace_interval;  // refresh interval of the display
++    int64_t pace_next;      // when the next frame is due
++
+     struct mp_dxgi_factory_ctx dxgi_ctx;
+ };
+ 
+@@ -270,12 +277,69 @@ static int64_t qpc_ns_now(struct ra_swapchain *sw)
+     return qpc_to_ns(sw, perf_count.QuadPart);
+ }
+ 
++// Present() is expected to block so that at most one frame per refresh goes out,
++// and display-sync modes take their clock from that. A driver profile which
++// forces V-Sync off makes it return at once: frames then run far ahead of the
++// display and playback almost stops. Notice that and keep the pace here instead.
++// This uses the clock and not IDXGIOutput::WaitForVBlank(), which with variable
++// refresh rates and in some windowed modes is not tied to a fixed interval.
++#define PACE_SAMPLES 64
++static void pace_presents(struct ra_swapchain *sw)
++{
++    struct priv *p = sw->priv;
++
++    if (p->opts->sync_interval < 1 || sw->ctx->opts.composition) {
++        p->pace_active = false;
++        p->pace_start = 0;
++        return;
++    }
++
++    int64_t now = mp_time_ns();
++    if (!p->pace_start || ++p->pace_count >= PACE_SAMPLES) {
++        int64_t elapsed = p->pace_start ? now - p->pace_start : INT64_MAX;
++        // Frames queued ahead of the display only explain a few percent. Asking
++        // for the refresh rate involves the window thread: normally done once.
++        if (p->pace_active || !p->pace_interval ||
++            elapsed < PACE_SAMPLES * p->pace_interval * 0.9)
++        {
++            double fps = 0;
++            int events = 0;
++            vo_w32_control(sw->ctx->vo, &events, VOCTRL_GET_DISPLAY_FPS, &fps);
++            p->pace_interval = fps > 0 ? MP_TIME_S_TO_NS(1) / fps : 0;
++            bool active = p->pace_interval && (p->pace_active ||
++                elapsed < PACE_SAMPLES * p->pace_interval * 0.9);
++            if (active && !p->pace_active) {
++                MP_WARN(sw->ctx, "The graphics driver does not wait for the "
++                        "display (is V-Sync forced off?). Pacing frames here "
++                        "instead.\n");
++                p->pace_next = 0;
++            }
++            p->pace_active = active;
++        }
++        p->pace_start = now;
++        p->pace_count = 0;
++    }
++
++    if (!p->pace_active)
++        return;
++
++    now = mp_time_ns();
++    p->pace_next += p->pace_interval;
++    if (p->pace_next > now && p->pace_next <= now + 2 * p->pace_interval) {
++        mp_sleep_ns(p->pace_next - now);
++    } else if (p->pace_next < now - p->pace_interval / 2 || p->pace_next > now) {
++        p->pace_next = now; // after a pause, or when rendering was too slow
++    }
++}
++
+ static void d3d11_swap_buffers(struct ra_swapchain *sw)
+ {
+     struct priv *p = sw->priv;
+ 
+     m_config_cache_update(p->opts_cache);
+ 
++    pace_presents(sw);
++
+     LARGE_INTEGER perf_count;
+     QueryPerformanceCounter(&perf_count);
+     p->last_submit_qpc = perf_count.QuadPart;
 diff --git a/video/out/lsfg/lsfg.c b/video/out/lsfg/lsfg.c
 index 359d7b7..e45e1d0 100644
 --- a/video/out/lsfg/lsfg.c

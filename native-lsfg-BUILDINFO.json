@@ -798,13 +798,13 @@
     {
       "name": "mpv.com",
       "bytes": 13312,
-      "sha256": "e05cbcbf19743ae2797e62c4fe1635637f7341c76c6d9553d30b60ec4ea4811e",
+      "sha256": "117c0574d8a8c55d8022848006a865731385326001f9b18ba524d6322ae5d2af",
       "source": ".private\\mpv-gpu-build\\mpv.com"
     },
     {
       "name": "mpv.exe",
       "bytes": 3719680,
-      "sha256": "05d7c4c283066f83bf655a70c66d1452589236e0354c17bc64230f754f6b9b31",
+      "sha256": "350d41e9872a838d1e3c4dc6d2f252b1dd6e0869c0380672d99a720f87ea1153",
       "source": ".private\\mpv-gpu-build\\mpv.exe"
     },
     {
