@@ -54,11 +54,9 @@ The **entire player** lives here — `mpv.exe`, `yt-dlp.exe`, a bundled Python, 
 
 Two ways to get it:
 
-### 🟢 [Download the full build →](https://github.com/Kristijan1001/HyperMPV/releases/tag/v2.5)
+### 🟢 [Download the full build →](https://github.com/Kristijan1001/HyperMPV/releases/latest)
 
 Everything, including the NVIDIA CUDA runtime. Grab **both `HyperMPV-FULL` parts into one folder**, right-click the `.001`, extract, run `mpv.exe`. AI upscaling works immediately, nothing else to set up.
-
-Then get the small update from [v2.5.1](https://github.com/Kristijan1001/HyperMPV/releases/tag/v2.5.1) and extract it over the folder.
 
 *(It's in parts because GitHub caps one file at 2 GB — 7-Zip rejoins them on its own. Windows 11 opens `.7z` natively; otherwise get [7-Zip](https://www.7-zip.org/).)*
 
