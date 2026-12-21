@@ -958,6 +958,9 @@ Your GPU can't keep up. Lower `H_Pre`, drop to a Lite model, or use GLSL shaders
 **The video freezes or stutters as soon as LSFG is on**
 Check the driver settings for `mpv.exe`: V-Sync has to be on and the frame rate limit off. [Details.](#lsfg-frame-generation--vsframeinterpolationlsfg) A total freeze with V-Sync off is fixed in v2.5.1.
 
+**The video is completely gray, only the sound plays**
+Typical for anime in 10-bit H.264 (Hi10P) with HyperMPV v2.5.1 or older. Fixed in v2.6: update.
+
 **"Real-Debrid: no API token set"**
 `script-opts/realdebrid.conf` is missing or still says `YOUR_TOKEN_HERE`. See [Debrid setup](#debrid-setup--real-debrid--torbox).
 
@@ -1008,7 +1011,7 @@ Nearly all the groundwork here is other people's, and it's very good work:
 
 The custom Lua — Real-Debrid streaming, magnet streaming, the live chat overlay, unified navigation, `.strm` handling, PiP, RTX HDR ordering — is mine.
 
-mpv is GPLv2+; the bundled components keep their own licenses. The changes to mpv's source are in `native-lsfg-licenses/mpv-lsfg-source.patch` (on top of [ArcheyChen/mpv-lsfg-vk](https://github.com/ArcheyChen/mpv-lsfg-vk) `edbea27`), and the LSFG host's source is in [Upscale Bridge](https://github.com/Kristijan1001/Upscale-Bridge/tree/main/pc/native/patches).
+mpv is GPLv2+; the bundled components keep their own licenses. The changes to mpv's source are in `native-lsfg-licenses/mpv-lsfg-source.patch` (on top of [mpv](https://github.com/mpv-player/mpv) `ec87451370`; it started from [ArcheyChen/mpv-lsfg-vk](https://github.com/ArcheyChen/mpv-lsfg-vk)). FFmpeg is unmodified, built from [`8668b51c66`](https://github.com/FFmpeg/FFmpeg/commit/8668b51c66) with `build-ffmpeg-dev.sh`, and the other libraries are [MSYS2](https://packages.msys2.org/) packages, listed in `packages.lock.json`, both in the same folder, and the LSFG host's source is in [Upscale Bridge](https://github.com/Kristijan1001/Upscale-Bridge/tree/main/pc/native/patches).
 
 ---
 

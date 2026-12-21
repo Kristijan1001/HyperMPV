@@ -44,7 +44,7 @@ strategically important features.
 License
 =======
 
-libjpeg-turbo is covered by three compatible BSD-style open source licenses.
+libjpeg-turbo is covered by two compatible BSD-style open source licenses.
 Refer to [LICENSE.md](LICENSE.md) for a roll-up of license terms.
 
 
@@ -164,6 +164,9 @@ supported and which aren't.
 ### Support for libjpeg v7 and v8 Features
 
 #### Fully supported
+
+Note that these features are supported regardless of whether libjpeg v7 or v8
+API/ABI emulation is enabled.
 
 - **libjpeg API: IDCT scaling extensions in decompressor**<br>
   libjpeg-turbo supports IDCT scaling with scaling factors of 1/8, 1/4, 3/8,

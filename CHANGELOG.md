@@ -3,6 +3,26 @@
 Notable changes to the config and the custom scripts. Anything older than the
 first entry here is in the commit log.
 
+## 2026-12-21 — v2.6
+
+### Changed
+
+- **mpv 0.42 and FFmpeg, both from their current development versions**, plus
+  newer versions of the bundled libraries (libplacebo 7.387, x265 4.4,
+  dav1d 1.5.5, ...). LSFG 4 and LSFG 3.1 were carried over, and their generated
+  frames still match Lossless Scaling's own output.
+
+### Fixed
+
+- **Gray picture with 10-bit H.264 (Hi10P)**, common for anime. FFmpeg's Vulkan
+  decoder produced plain gray for these files, and `hwdec=auto-copy` picked it
+  before NVIDIA's decoder. The new FFmpeg decodes them correctly, and the new
+  mpv tries NVIDIA's decoder first.
+
+### Added
+
+- The library versions and the FFmpeg build script, in `native-lsfg-licenses/`.
+
 ## 2026-12-20 — v2.5.1
 
 ### Fixed

@@ -1,8 +1,9 @@
 {
-  "sourceCommit": "edbea27756ab248a7e40bf5a009bb64abfe79418",
+  "sourceCommit": "ec87451370bfe19ad36976bc27658cce1648828d",
+  "ffmpegCommit": "8668b51c6679539807217f900a80c5d856eb882b",
   "sourceTreePatched": true,
-  "dllCount": 127,
-  "bytes": 188373406,
+  "dllCount": 130,
+  "bytes": 190921762,
   "externalDependencies": [
     "VSScript.dll from existing PlayKit directory"
   ],
@@ -65,56 +66,56 @@
   "files": [
     {
       "name": "avcodec-63.dll",
-      "bytes": 20616581,
-      "sha256": "073ad5f013f15c0cc6e06ba3cd5e25dd308b9de940e9797d33e9535eb49f6dcb",
+      "bytes": 19211264,
+      "sha256": "42e41cf9c931b1a0856557c05577fea8ffb49232375eed85a45e2c18edcdb95f",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\avcodec-63.dll"
     },
     {
       "name": "avdevice-63.dll",
-      "bytes": 173849,
-      "sha256": "b9dfc4aa507a81f71b2fe65be259ff34dba0732ce9377996d10dc63e730c48de",
+      "bytes": 146432,
+      "sha256": "e5b577d173ace9837be3d67b3cfc8b5bf56da50674fc62e8889c15734e207eb1",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\avdevice-63.dll"
     },
     {
       "name": "avfilter-12.dll",
-      "bytes": 6797539,
-      "sha256": "64b896b74b67e6a51e1023a5b78e6dc0cb2b9c920e2a2cba22e95943e2dc6b5e",
+      "bytes": 6305792,
+      "sha256": "a6fe1dc0190bf4234c2c15e49bbaa2a95d34dd163763c75ccc1a9af1c3d3486c",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\avfilter-12.dll"
     },
     {
       "name": "avformat-63.dll",
-      "bytes": 2990582,
-      "sha256": "d878d8b3aa12368e7810b74512e49f7f8495394d5521ef821cf4dcac36b18638",
+      "bytes": 3030528,
+      "sha256": "3c5f9114c45d9dc430bac29008bb9daab1beb55f8a1e40cbe7e1726c74808aef",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\avformat-63.dll"
     },
     {
       "name": "avutil-61.dll",
-      "bytes": 1287359,
-      "sha256": "333840039d2b927423f3036ef506cacd875c7f7935596332de7be09f0955a090",
+      "bytes": 1100800,
+      "sha256": "09bc0a2e71a5efa9de3188ec60371a9e666669798f19a8667f486f10a3012d88",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\avutil-61.dll"
     },
     {
-      "name": "ggml-0.dll",
-      "bytes": 56460,
-      "sha256": "d9bdd05d8bfe2050b9724c223d2be3c6c6b93123d80f45fdba23419b1fce3f61",
-      "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\ggml-0.dll"
+      "name": "ggml-1.dll",
+      "bytes": 55918,
+      "sha256": "9c162bed400026837b892d0baa18de46ae67c66342235fb5733201a9f9909836",
+      "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\ggml-1.dll"
     },
     {
-      "name": "ggml-base-0.dll",
-      "bytes": 902090,
-      "sha256": "76160eb294c21aaef861f27d199ffafd5bc4e85e9a449f093a83b6f43b74389c",
-      "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\ggml-base-0.dll"
+      "name": "ggml-base-1.dll",
+      "bytes": 981629,
+      "sha256": "cec3bcb8ec28f6dc04bc2930e20e1aae279acc68b6d91b2580c8dea23c1b491a",
+      "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\ggml-base-1.dll"
     },
     {
       "name": "libaom.dll",
       "bytes": 9682038,
-      "sha256": "61c2c12b0fd9fb42b4cdb5eca107eded4abe6ba8d59941e33737260da6f5355e",
+      "sha256": "9b2bf9122f924b9ad7f9c2be31133758331fd7a7fd33261a63a6d620b31f1883",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libaom.dll"
     },
     {
       "name": "libarchive-13.dll",
-      "bytes": 1001421,
-      "sha256": "607330aaac68f8977dc52eeb8f630c29a583f5edce36c8aae1e991a369520cab",
+      "bytes": 1001423,
+      "sha256": "862e1d2ed6c4adf86d60e0c2f08a16c2a49d015a49775f402698511258ac44d8",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libarchive-13.dll"
     },
     {
@@ -137,20 +138,20 @@
     },
     {
       "name": "libbrotlicommon.dll",
-      "bytes": 140697,
-      "sha256": "7b0047dc16dd92a7932124dfd5a6e698d342f533a15d37d61f710def66091436",
+      "bytes": 139131,
+      "sha256": "6b8455686657435bdc1f254f90fe3b9bb49b89063cb91948e06482f989ed17a7",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libbrotlicommon.dll"
     },
     {
       "name": "libbrotlidec.dll",
-      "bytes": 60224,
-      "sha256": "c4c987a01597ddf969d93023f933f999a20f285588b0decb4deeb780c9e9cdf8",
+      "bytes": 59682,
+      "sha256": "ae012261a83bb52fc12fc661ac40f5daf87929e28267fe906228ce8bec1b9174",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libbrotlidec.dll"
     },
     {
       "name": "libbrotlienc.dll",
-      "bytes": 786797,
-      "sha256": "03f9a82d293caf5b4065a9641dd5309e27aefc5c8111eeec25f906e47ec6c934",
+      "bytes": 785231,
+      "sha256": "254144311d3ce702d5341d9c21211fd9ed156fb39028be856e48ebbaeab015fc",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libbrotlienc.dll"
     },
     {
@@ -184,10 +185,10 @@
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libcairo-gobject-2.dll"
     },
     {
-      "name": "libcrypto-3-x64.dll",
-      "bytes": 5501287,
-      "sha256": "97308feea369b305e562c0098638a1b02a06f52ee9fcc4b8cf3da362ff563cf4",
-      "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libcrypto-3-x64.dll"
+      "name": "libcrypto-4-x64.dll",
+      "bytes": 5676360,
+      "sha256": "650a87d86fd91240dcb6582837a7c3751ee1500fd101e38fa722547364071f6c",
+      "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libcrypto-4-x64.dll"
     },
     {
       "name": "libdatrie-1.dll",
@@ -197,14 +198,14 @@
     },
     {
       "name": "libdav1d-7.dll",
-      "bytes": 1929830,
-      "sha256": "bbe67862f77c22f6f509684207b5363542e5b52c1a1faa354e12a11d072ad766",
+      "bytes": 1928165,
+      "sha256": "4f58c005ecc51dd689fca1670ed7fbcc090abc6c424babc30ca3a186e699b960",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libdav1d-7.dll"
     },
     {
       "name": "libdeflate.dll",
-      "bytes": 97053,
-      "sha256": "61a60665da9fd15a0e8668c47424f325e1d74479c3f896fa7ae48ffcee4ca300",
+      "bytes": 107294,
+      "sha256": "b6b66b02993dcf887fdfaed71e04281247f6fea9664d7bbe646e79f3c784b1ac",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libdeflate.dll"
     },
     {
@@ -233,8 +234,8 @@
     },
     {
       "name": "libexpat-1.dll",
-      "bytes": 239251,
-      "sha256": "8a10cf7e89524b621d5f74bd4aedc659c47c7ce397d489f323a1065ba695027a",
+      "bytes": 246931,
+      "sha256": "97819cb50d47da017db6eae9b91587ad0a8faedb261d0aaa6863bf7dceee1db5",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libexpat-1.dll"
     },
     {
@@ -251,8 +252,8 @@
     },
     {
       "name": "libfontconfig-1.dll",
-      "bytes": 505833,
-      "sha256": "be30a200fa4000d0a7a1d3911391969627440148f01d0028a319bcb9fa112202",
+      "bytes": 505218,
+      "sha256": "d3c21c68a989e738e23516c3460f73db7c21e03c9a3a022457a0c49db1b2ea7d",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libfontconfig-1.dll"
     },
     {
@@ -263,14 +264,14 @@
     },
     {
       "name": "libfribidi-0.dll",
-      "bytes": 152541,
-      "sha256": "14bd0ed4c24d0068434bc23cd4f39e8dc0edcf56f2c9996b6fe39b39ffc54673",
+      "bytes": 153053,
+      "sha256": "4c775e98b38991c93affaf71f088306b37fd2c0d94ff8a90c4906db4669746c9",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libfribidi-0.dll"
     },
     {
       "name": "libgcc_s_seh-1.dll",
-      "bytes": 150537,
-      "sha256": "791ebf66e99c7c1b4ed3666468cec45a0172b4c8942ac6c84c3e9cab3e1b5270",
+      "bytes": 150025,
+      "sha256": "44f6318f96eb2aaf6e90400bb1178ab6d55b01ae2cf24846d6b30d96e87e89dd",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libgcc_s_seh-1.dll"
     },
     {
@@ -281,50 +282,50 @@
     },
     {
       "name": "libgio-2.0-0.dll",
-      "bytes": 1919044,
-      "sha256": "1256cbd7cb48df5ecea1646343d617c8e41a434216fdbb88ccfd78fe498442c8",
+      "bytes": 1909324,
+      "sha256": "b173be12043c92a6df002b5471113ca33f7aa6bc3e3f0df89b469b7b5e39d1bc",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libgio-2.0-0.dll"
     },
     {
       "name": "libglib-2.0-0.dll",
-      "bytes": 1568604,
-      "sha256": "3a1abec0184b238db54399cb9243393d9436d96b8fdb9bd9f2875da207c5b458",
+      "bytes": 1562972,
+      "sha256": "9a085f591e979e1bf4d033db434d8b182a3bd392c519f1daa0971f8928e051cd",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libglib-2.0-0.dll"
     },
     {
       "name": "libgme.dll",
-      "bytes": 372192,
-      "sha256": "98e306bc1443f4f5a0744baf0477d2f856594bb3f8036440ad7cb1f30a1f5a72",
+      "bytes": 411078,
+      "sha256": "9c5663ee1aaeb6c7c538d3a3485bc8893ba777c1003d9390b45c4f4329d29188",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libgme.dll"
     },
     {
       "name": "libgmodule-2.0-0.dll",
-      "bytes": 23440,
-      "sha256": "5833f90d3c7a627d4d1b541e873bf0b10bca2204be89666213b3c48f6a57422d",
+      "bytes": 22898,
+      "sha256": "ca41ce0bd2dd2aa5fa3004ecd072bfb070f17cf399156bbec4e2aa53656c6660",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libgmodule-2.0-0.dll"
     },
     {
       "name": "libgmp-10.dll",
-      "bytes": 681231,
-      "sha256": "c2567ccf3f410c3411ba7cd4b7ba14f393a0e70a1d0c0593297df6706b5fba96",
+      "bytes": 670620,
+      "sha256": "657e6dabb425b8a745a4b820c8408c7bc1ef0fc0251b3271d6927c9c36e27897",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libgmp-10.dll"
     },
     {
       "name": "libgnutls-30.dll",
-      "bytes": 2315149,
-      "sha256": "f7f05c96572506c81f2ffa89b518234afa4af2603aad8903db257a4f1e97e9e6",
+      "bytes": 2312707,
+      "sha256": "52aaac58fa08fdae2f1152d64045dd13b24b0ee7c8e752a03a261ff33bb0e539",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libgnutls-30.dll"
     },
     {
       "name": "libgobject-2.0-0.dll",
-      "bytes": 358171,
-      "sha256": "d12b1c34335cf605809af3b9bbed80a05c3334a9dbd02c0d398c1618d47f1d21",
+      "bytes": 355069,
+      "sha256": "17fc35eff28918a41e69d1fa7387595e2a29fe9a25ad971785c0a960ddfbdb27",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libgobject-2.0-0.dll"
     },
     {
       "name": "libgomp-1.dll",
-      "bytes": 327456,
-      "sha256": "ccaf59dc8cff15ace88ab47acd68a5b014167cad8f960e7683466a4c821e41c4",
+      "bytes": 326944,
+      "sha256": "3de964e7d130009a9c58f70f01698552e3debc0707f0e19d4d1a7d7bec90052e",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libgomp-1.dll"
     },
     {
@@ -341,8 +342,8 @@
     },
     {
       "name": "libharfbuzz-0.dll",
-      "bytes": 1612472,
-      "sha256": "842d73ce2dd9ee506ef68f4d3e9ca29b62c87e34999cd2720505bf3c9d3f575c",
+      "bytes": 1945721,
+      "sha256": "b0957f7ea5054bfe026b4b6fea7127c77c6d6222abee6fd2f7d51cfee6bfeb9c",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libharfbuzz-0.dll"
     },
     {
@@ -359,14 +360,14 @@
     },
     {
       "name": "libiconv-2.dll",
-      "bytes": 1141951,
-      "sha256": "94ec68fb8d342b6c91b6b48a8d95092819cdcd006a7166e0b68062f946afd08a",
+      "bytes": 1139262,
+      "sha256": "9824e9f78e76ad513e5ba0d697c60de2fb24a21c20922bc2f918c86998a08cab",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libiconv-2.dll"
     },
     {
       "name": "libidn2-0.dll",
-      "bytes": 246525,
-      "sha256": "a054a6bb69aaf4666157f968740412e9697085cbc1e48a78f8dd9622169c5aaf",
+      "bytes": 244380,
+      "sha256": "1103631c9f063083407d05d6baeacd564c774f6803ba54421ee53dfb3e25c1b9",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libidn2-0.dll"
     },
     {
@@ -377,32 +378,32 @@
     },
     {
       "name": "libjbig-0.dll",
-      "bytes": 61598,
-      "sha256": "36b6155be36d24a19154a48177a09978ff6c26f48665d8c7bb5057aaace6b91c",
+      "bytes": 60704,
+      "sha256": "d0702c79ed9339846de2020e5923d761f37df91bdc6b927c33601463ab13f930",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libjbig-0.dll"
     },
     {
       "name": "libjpeg-8.dll",
-      "bytes": 967184,
-      "sha256": "c63acd5a3231725aa96aa35444b74cd8d607a6fbdab1dd18b0e0ada7e39476d4",
+      "bytes": 958351,
+      "sha256": "145477b54db87abb511ab0c6793c607c3e1671e012efd4f4257b8f451f7817cd",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libjpeg-8.dll"
     },
     {
       "name": "libjxl.dll",
-      "bytes": 6201782,
-      "sha256": "f0db8ef57af445a5b807a5b6d27f9a3c4c7441af61cebfee5542fb7529fb35a5",
+      "bytes": 6307766,
+      "sha256": "660b185250366602e4fec1cdff06255f531024828ee9f803d54f5fac9398ff47",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libjxl.dll"
     },
     {
       "name": "libjxl_cms.dll",
-      "bytes": 137640,
-      "sha256": "da3bf1847c40b66ffc036212d83f5e9acb0770de737d0383c8f1efbef65388c9",
+      "bytes": 141365,
+      "sha256": "e9f89bef2a785ff168acb3ecc851fc177b08d8902a22bb5ce7eff293729e1e07",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libjxl_cms.dll"
     },
     {
       "name": "libjxl_threads.dll",
       "bytes": 23033,
-      "sha256": "b065e2464cf13626d2ad95f82091b4bd988dcc8aeb7fd65b364b59d4bdf4199e",
+      "sha256": "63f2629c23632e25c02fa1a6f9f8295dea8e5a564433ebe4724e4ec62cf398c2",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libjxl_threads.dll"
     },
     {
@@ -413,44 +414,56 @@
     },
     {
       "name": "liblcms2-2.dll",
-      "bytes": 448202,
-      "sha256": "03314471fadd04cdd63c108472ff85d058903d236a0356c14eda363f0e1ccb65",
+      "bytes": 451042,
+      "sha256": "54ce5a43219a39a52eafd10f40180f75b659dda59c40204795d9be13350055a2",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\liblcms2-2.dll"
     },
     {
+      "name": "libleancrypto-1.9.dll",
+      "bytes": 2963968,
+      "sha256": "f6e49c174662bad39a5197d09f70a9aa64915b61e4506dca75f2f118ab57198a",
+      "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libleancrypto-1.9.dll"
+    },
+    {
       "name": "libLerc.dll",
-      "bytes": 803103,
-      "sha256": "1ffee78579c25b073267bcac8d0a6045d9bd446e010c7953b569b2629ca8a58a",
+      "bytes": 811432,
+      "sha256": "38c23821711894afa4fa25e83b5000dbac0c486a41c1fe1e22da3d314b16a1d4",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libLerc.dll"
     },
     {
       "name": "liblz4.dll",
-      "bytes": 161286,
-      "sha256": "5e83fd34144fa033c12e22718317ec2123f8a3460903932b0bfddb8aad379cfd",
+      "bytes": 246667,
+      "sha256": "442ffdf3924a0b0cd1f61531879d6ae22d13aa117db3fb836c8a3f585b48e553",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\liblz4.dll"
     },
     {
       "name": "liblzma-5.dll",
-      "bytes": 190872,
-      "sha256": "d97a260b8bb4f6affc34ec47249429240068b94bb6f7dc30c4d64daaafb3ac69",
+      "bytes": 190842,
+      "sha256": "90c5bf14d5d4effd1539807758553e0cf6cb843ef496f067dba05a216fc9980d",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\liblzma-5.dll"
     },
     {
       "name": "libmodplug-1.dll",
-      "bytes": 397610,
-      "sha256": "d1425827ff8c5cc81dfc66d7d5660e9ea9bfda8ada71255a0c4847d0889ea62b",
+      "bytes": 401460,
+      "sha256": "dd5c7f806b2a706c81746f0ec7f9dc610efd25ff5b357ff2d6ac81844aa577f7",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libmodplug-1.dll"
     },
     {
       "name": "libmp3lame-0.dll",
-      "bytes": 329487,
-      "sha256": "7ae709bf841478222fc468d6aa08cdb47a683feb40ff13fe9fb36359333d4559",
+      "bytes": 284953,
+      "sha256": "5aa031caa26fbd87340bd0d60feb298680088a6ba10f617143ea7cf74a13ad0e",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libmp3lame-0.dll"
     },
     {
+      "name": "libmpg123-0.dll",
+      "bytes": 448659,
+      "sha256": "26e1e244aaf8b2b0bf0a4693c6ee59272330bd74d15310b364868ceb46f64a60",
+      "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libmpg123-0.dll"
+    },
+    {
       "name": "libmujs.dll",
-      "bytes": 373837,
-      "sha256": "31fdb96bc29a2834aa6c1acc0c3874e4015ce2ad1bdbbeaeece94422064a2121",
+      "bytes": 373325,
+      "sha256": "ee43a74b49fef7cf64c642d2951d4371aa8d00a61d9ce7178f437c61d27a8baf",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libmujs.dll"
     },
     {
@@ -497,38 +510,38 @@
     },
     {
       "name": "libp11-kit-0.dll",
-      "bytes": 1590616,
-      "sha256": "c24fcbd4d67f6f837a1cc29bd37a2980670febfa64b1a424720e5768ff91cfa8",
+      "bytes": 1629937,
+      "sha256": "55b2acce88372d68d00e95bde8c6155ec7aac55b4e4a401de38100902666f5c6",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libp11-kit-0.dll"
     },
     {
       "name": "libpango-1.0-0.dll",
-      "bytes": 435180,
-      "sha256": "fd92503a3fcab12fcf555cf8a47610f23b203cf888b48b5628629987d68215b8",
+      "bytes": 450774,
+      "sha256": "4923540155c3dd85b32f8f635a2f30d02474e6f73ab6b761ae5ee5f8cc741ea5",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libpango-1.0-0.dll"
     },
     {
       "name": "libpangocairo-1.0-0.dll",
-      "bytes": 82317,
-      "sha256": "0af768e57c0aaf8f1dbafdff21b95a21d9cff7ae5be2e3e5ffa366c9dbf4f5c8",
+      "bytes": 81250,
+      "sha256": "0742e894085c2a5861ce04ab21bd55d9ba5d52deab0a400400f243bfc2a7fb04",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libpangocairo-1.0-0.dll"
     },
     {
       "name": "libpangoft2-1.0-0.dll",
-      "bytes": 111100,
-      "sha256": "27620f9c842109690616393b3616c29d5dfda8f8a0a980c0a5e869d4f75be925",
+      "bytes": 110022,
+      "sha256": "6caf2551982be2899a1884529c1bc7215f1c6232096f282fe362fbb4c08e8266",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libpangoft2-1.0-0.dll"
     },
     {
       "name": "libpangowin32-1.0-0.dll",
-      "bytes": 109864,
-      "sha256": "152832e8add3031293fca8152ac8450db9122ee5b20561160e025a078954162d",
+      "bytes": 108778,
+      "sha256": "95d797946a33f847649499627d17a4fe728a1300b4ab8714571ed5be573500e5",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libpangowin32-1.0-0.dll"
     },
     {
       "name": "libpcre2-8-0.dll",
-      "bytes": 706022,
-      "sha256": "1f609cde2ce432efb7d2b0c7b84a14a6dbfc9622d1ac1a3cbadf51c5b0b4dada",
+      "bytes": 687048,
+      "sha256": "941418215175856c45d835207d5b87615a0b6ba1c356b521b4a25eb7b92c67a4",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libpcre2-8-0.dll"
     },
     {
@@ -538,10 +551,10 @@
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libpixman-1-0.dll"
     },
     {
-      "name": "libplacebo-360.dll",
-      "bytes": 1235613,
-      "sha256": "8eb2c3fe24a124d9dbf0383d60ac7dde6c0dd5607b2451cad0d924271e46d5b8",
-      "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libplacebo-360.dll"
+      "name": "libplacebo-387.dll",
+      "bytes": 1328772,
+      "sha256": "ebdc2d898ee396db8f342427f77a0af59b0823f853001eedefc801f05bd791b3",
+      "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libplacebo-387.dll"
     },
     {
       "name": "libpng16-16.dll",
@@ -557,8 +570,8 @@
     },
     {
       "name": "librsvg-2-2.dll",
-      "bytes": 11700694,
-      "sha256": "165634fcba8fd6205633c1dd888ff757907fa863371771185f60f79c732f077a",
+      "bytes": 10991198,
+      "sha256": "417787083873fb6ee8e1bee63b6bbbc240b47f8deae7346fdb8fe3a3ee387f81",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\librsvg-2-2.dll"
     },
     {
@@ -581,8 +594,8 @@
     },
     {
       "name": "libshaderc_shared.dll",
-      "bytes": 10657197,
-      "sha256": "331df8a45983735b823c893a9b872c3414af6eadca9fa189d0b6dfe97960b3cf",
+      "bytes": 10764694,
+      "sha256": "9b8531fb116297ecbd0113499c4df4821682f76ccd9381fd4e9e900802ad9a18",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libshaderc_shared.dll"
     },
     {
@@ -605,38 +618,38 @@
     },
     {
       "name": "libspirv-cross-c-shared.dll",
-      "bytes": 3433687,
-      "sha256": "bc4bdcf63b9bbf60777bc10340050ae6edfbb3be3faf3fa636af53ecf7d2bbc8",
+      "bytes": 3576628,
+      "sha256": "a800139851d816a992dd2f39362e909674e9eeeeff37df3a40005dbc0c481a1d",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libspirv-cross-c-shared.dll"
     },
     {
       "name": "libsrt.dll",
-      "bytes": 852770,
-      "sha256": "6ad77ab5b1a9dc3d2d0bb929bfe9c6a46eb119c5f81d32014176ab873abeebdc",
+      "bytes": 852228,
+      "sha256": "bb353ded77b16734b7a3ef937f47d4c792a272b3b081895adcdc2bc9f7e912c4",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libsrt.dll"
     },
     {
       "name": "libssh.dll",
-      "bytes": 622845,
-      "sha256": "dbaf4b60ccbcef6aa5d6385d8d1965d4f483999b9ced1d5a2afbf719028b3d1e",
+      "bytes": 620221,
+      "sha256": "d3c50d4779bdb4d9aafce8f72ee4d15797a9fcd43ab35523513ab87c2720966b",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libssh.dll"
     },
     {
       "name": "libstdc++-6.dll",
       "bytes": 2659194,
-      "sha256": "4e4822dc4aaa99383f581dae7ab9464ae89346c5ca742f7efbcdebe20b0fe7b5",
+      "sha256": "098e4964e3c8179847f7a1c313d2e8020ca12df3f1d18878a417a8f54d41505a",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libstdc++-6.dll"
     },
     {
       "name": "libSvtAv1Enc-4.dll",
-      "bytes": 7566075,
-      "sha256": "34f015c70ac283ba90bf5bbe0fec6e6af0fcbd50762566826405c8ccfade6e75",
+      "bytes": 8108766,
+      "sha256": "47cce3ebe92893cd5ea12f478d1aff6d250119b26a7a7c13648c25714544b4a0",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libSvtAv1Enc-4.dll"
     },
     {
       "name": "libtasn1-6.dll",
-      "bytes": 111487,
-      "sha256": "9793128fa5028fe8d8b49407a6ed900a2315444f9f7444a146f0b62f08c1c5bb",
+      "bytes": 110365,
+      "sha256": "d32d726c2a2068f5f9a9111da399163b288b1e50b5e3cf1a1b26bb02070d97b5",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libtasn1-6.dll"
     },
     {
@@ -647,14 +660,14 @@
     },
     {
       "name": "libtheoradec-2.dll",
-      "bytes": 97913,
-      "sha256": "0b9877e581421abe4090abacf2cd8c04df6de00520d7a34b9f41b46a11a02a80",
+      "bytes": 95581,
+      "sha256": "48340135fe8b243852277a89af5a8f06eccd729792e17197b9a59baeae68a148",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libtheoradec-2.dll"
     },
     {
       "name": "libtheoraenc-2.dll",
-      "bytes": 247882,
-      "sha256": "ed0fb82d04220070d2f53832a9cb653546ddce2c704a53bfacae7597666db4d7",
+      "bytes": 245550,
+      "sha256": "7a5d446c27846462d5152238377a29654634def737434b2b4af8708f03d25098",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libtheoraenc-2.dll"
     },
     {
@@ -677,8 +690,8 @@
     },
     {
       "name": "libunistring-5.dll",
-      "bytes": 2256134,
-      "sha256": "ee39258fa1086269674a8179d3cfaf7c4e380ada14441b5dd9ed53d82d15c4e3",
+      "bytes": 2291262,
+      "sha256": "dfa746de2174d9471be54dd64c8ac478f981abf434d3c95c0e6b500ef78e63e7",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libunistring-5.dll"
     },
     {
@@ -743,14 +756,14 @@
     },
     {
       "name": "libwhisper-1.dll",
-      "bytes": 501285,
-      "sha256": "3066e34a2716498198e9fc13f10898fb1012e7f636760e7d479fcd19d0ea7887",
+      "bytes": 500322,
+      "sha256": "913fd9755a344cbd44cc2e71ea729677c0c17280e2869e817a97eafa3ccc4dce",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libwhisper-1.dll"
     },
     {
       "name": "libwinpthread-1.dll",
-      "bytes": 71836,
-      "sha256": "d837ef67644c195210daebe7612ccebebc47773f66085eeedd4892800dac8634",
+      "bytes": 73341,
+      "sha256": "8aea76a1541fa76faf73b2c44eeb718dacd988d05c5c6970761a5c4ef94b776c",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libwinpthread-1.dll"
     },
     {
@@ -760,16 +773,22 @@
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libx264-165.dll"
     },
     {
-      "name": "libx265-217.dll",
-      "bytes": 22658774,
-      "sha256": "48a6c942cab3196d740d7af3cfc8359dc7bd833c87c1ca24b8d231b70daa9e18",
-      "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libx265-217.dll"
+      "name": "libx265-224.dll",
+      "bytes": 23065238,
+      "sha256": "5759e82d335e3d95f69fdcfcee6f174dab45750b965263d95dae5e1e3018303f",
+      "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libx265-224.dll"
     },
     {
       "name": "libxml2-16.dll",
       "bytes": 1246528,
       "sha256": "2c971559c9bedb5459b35043de25886c9b36fc07536b6d84dfb84d938c46d5a4",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libxml2-16.dll"
+    },
+    {
+      "name": "libz-1.dll",
+      "bytes": 147130,
+      "sha256": "95cff90b9096e42749ba2b3394aa33d7d8ad49e02f467b8c4e741c6406bb291d",
+      "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libz-1.dll"
     },
     {
       "name": "libzimg-2.dll",
@@ -779,50 +798,50 @@
     },
     {
       "name": "libzstd.dll",
-      "bytes": 1217412,
-      "sha256": "48368ab0ca622d0ec12f41ce85d91f22866bf5da92c77a69a06483564c93816c",
+      "bytes": 914722,
+      "sha256": "c9385b280b42360556b7f343be97615f02ab247a13131fbc5010940da1ed5f42",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libzstd.dll"
     },
     {
       "name": "libzvbi-0.dll",
-      "bytes": 444296,
-      "sha256": "e8193ad6853c223f30cda1fa5a6d5e956b809f5fc09197954b49e20f65824fe1",
+      "bytes": 443711,
+      "sha256": "8389bdf0a8b482cb6b80e4fe131d49c75779659db3f4afb259f5d6fff0b80e08",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\libzvbi-0.dll"
     },
     {
       "name": "lua51.dll",
-      "bytes": 601867,
-      "sha256": "27b42aed038621492df96b8c25cff32af1a97910f53caa8204a811ce77c2b1b4",
+      "bytes": 599307,
+      "sha256": "e2ba04136d4f87df8b76f4f53e8f8aeee66be93adf6e5d9d2c0383ead8f0ab8c",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\lua51.dll"
     },
     {
       "name": "mpv.com",
       "bytes": 13312,
-      "sha256": "117c0574d8a8c55d8022848006a865731385326001f9b18ba524d6322ae5d2af",
+      "sha256": "5d634dea26df731ea160cd399f71504f1659d30f4df4dfd70a36f1fd8dab1db1",
       "source": ".private\\mpv-gpu-build\\mpv.com"
     },
     {
       "name": "mpv.exe",
-      "bytes": 3719680,
-      "sha256": "350d41e9872a838d1e3c4dc6d2f252b1dd6e0869c0380672d99a720f87ea1153",
+      "bytes": 3939328,
+      "sha256": "aa49b8132ad03897353a29aaccae3166fdeeeb4b41981d56147531e87c17741d",
       "source": ".private\\mpv-gpu-build\\mpv.exe"
     },
     {
       "name": "swresample-7.dll",
-      "bytes": 183853,
-      "sha256": "293a1a9786b8e037e29b88677f2eac8785cffec48ef9509ad451f59015b766fd",
+      "bytes": 152576,
+      "sha256": "0e2309311dbd16b394ecdcce4c0bc47b337c7d71cbe7ab9550ea45f0c2461c9b",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\swresample-7.dll"
     },
     {
       "name": "swscale-10.dll",
-      "bytes": 2205462,
-      "sha256": "fb120b345443d59df93203f900aadac9f077c32a55b11401196c521fe2be1594",
+      "bytes": 2008576,
+      "sha256": "7e3321790238d12ea87623f8c250dcf93c42abfc585a1cad51d5c579c53ecddc",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\swscale-10.dll"
     },
     {
       "name": "vulkan-1.dll",
-      "bytes": 724189,
-      "sha256": "31862137c4179dcdbba782760f3e401f9fb526477947079d7f63987864f9b0eb",
+      "bytes": 631694,
+      "sha256": "b475e2b0f4ab0e15b9c3098feb433da68b27f1d898e1b47e049611f9ddf19c9e",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\vulkan-1.dll"
     },
     {
@@ -833,8 +852,8 @@
     },
     {
       "name": "zlib1.dll",
-      "bytes": 121530,
-      "sha256": "8ae7aeb0467763a1e271cd831ca8e2f7fd101602adb9923100ea26c6be2a559b",
+      "bytes": 189299,
+      "sha256": "768ea55978163ba5bbdf311e7d8a4bb88c1c268109a969121a62897f10a40dfe",
       "source": ".private\\toolchains\\mpv-gpu-deps\\sysroot\\ucrt64\\bin\\zlib1.dll"
     }
   ],
